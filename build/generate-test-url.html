@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Generate Test URL - SnapPaisa</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+        margin: 0;
+      }
+
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      }
+
+      h1 {
+        color: #667eea;
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .section {
+        background: #f8f9fa;
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-left: 4px solid #667eea;
+      }
+
+      .section h2 {
+        color: #333;
+        margin-bottom: 15px;
+      }
+
+      input {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 14px;
+        margin-bottom: 10px;
+      }
+
+      input:focus {
+        outline: none;
+        border-color: #667eea;
+      }
+
+      button {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 8px;
+        font-size: 14px;
+        cursor: pointer;
+        margin: 5px;
+        transition: transform 0.2s;
+      }
+
+      button:hover {
+        transform: translateY(-2px);
+      }
+
+      .url-display {
+        background: #1e1e1e;
+        color: #00ff00;
+        padding: 15px;
+        border-radius: 8px;
+        font-family: "Courier New", monospace;
+        font-size: 14px;
+        word-break: break-all;
+        margin: 10px 0;
+        border: 2px solid #333;
+      }
+
+      .copy-btn {
+        background: #28a745;
+        margin-top: 10px;
+      }
+
+      .copy-btn:hover {
+        background: #218838;
+      }
+
+      .test-btn {
+        background: #ffc107;
+        color: #333;
+        margin-top: 10px;
+      }
+
+      .test-btn:hover {
+        background: #e0a800;
+      }
+
+      .instructions {
+        background: #e7f3ff;
+        border-left: 4px solid #2196f3;
+        padding: 15px;
+        margin: 15px 0;
+        border-radius: 4px;
+      }
+
+      .instructions strong {
+        color: #2196f3;
+      }
+
+      .status {
+        padding: 10px;
+        border-radius: 8px;
+        margin: 10px 0;
+        font-weight: bold;
+      }
+
+      .status.success {
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+      }
+
+      .status.error {
+        background: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>🎯 Generate Test URL for Backend</h1>
+
+      <!-- Section 1: Generate URL -->
+      <div class="section">
+        <h2>1. Generate Test URL</h2>
+        <input
+          type="text"
+          id="clickidInput"
+          placeholder="Enter test clickid (e.g., TEST_12345)"
+          value="TEST_12345"
+        />
+        <div class="button-group">
+          <button onclick="generateUrl()">🚀 Generate URL</button>
+          <button onclick="generateRandomClickid()" class="copy-btn">
+            🎲 Random Clickid
+          </button>
+        </div>
+
+        <div id="generatedUrl" class="url-display" style="display: none">
+          Generated URL will appear here
+        </div>
+
+        <button
+          id="copyBtn"
+          class="copy-btn"
+          onclick="copyUrl()"
+          style="display: none"
+        >
+          📋 Copy URL
+        </button>
+        <button
+          id="testBtn"
+          class="test-btn"
+          onclick="openTestUrl()"
+          style="display: none"
+        >
+          🧪 Open & Test
+        </button>
+      </div>
+
+      <!-- Section 2: Pre-made Examples -->
+      <div class="section">
+        <h2>2. Quick Test URLs</h2>
+        <div class="button-group">
+          <button
+            onclick="openUrl('http://localhost:3000/apply-now?clickid=TEST_12345')"
+          >
+            📱 Apply Now - TEST_12345
+          </button>
+          <button
+            onclick="openUrl('http://localhost:3000/?clickid=AFFILIATE_001')"
+          >
+            🏠 Home - AFFILIATE_001
+          </button>
+          <button
+            onclick="openUrl('http://localhost:3000/apply-now?clickid=ADS_2024_001')"
+          >
+            📊 Ads Test - ADS_2024_001
+          </button>
+        </div>
+      </div>
+
+      <!-- Section 3: Backend Format -->
+      <div class="section">
+        <h2>3. Backend API Format</h2>
+        <div class="instructions">
+          <strong>📤 Send this to your backend team:</strong><br />
+          <strong>URL Format:</strong>
+          <code
+            >https://snappaisa.com/apply-now?clickid={AFFILIATE_CLICKID}</code
+          ><br />
+          <strong>API Request:</strong> The clickid will be sent in the login
+          API request payload
+        </div>
+
+        <div id="apiFormat" class="url-display">
+          { "mobile": "9717708655", "event_name": "login", "utm_source": "",
+          "utm_medium": "", "utm_campaign": "", "utm_term": "", "utm_content":
+          "", "clickid": "TEST_12345" }
+        </div>
+        <button onclick="copyApiFormat()" class="copy-btn">
+          📋 Copy API Format
+        </button>
+      </div>
+
+      <!-- Section 4: Verification Steps -->
+      <div class="section">
+        <h2>4. Verification Steps</h2>
+        <ol>
+          <li>Open the generated URL</li>
+          <li>Press F12 → Open Console tab</li>
+          <li>
+            Type: <code>sessionStorage.getItem('affiliate_clickid')</code>
+          </li>
+          <li>Should return your clickid (not empty!)</li>
+          <li>Enter mobile number and click "Send OTP"</li>
+          <li>Check Network tab → Find "sendotp" request</li>
+          <li>Verify clickid appears in request payload</li>
+        </ol>
+      </div>
+
+      <!-- Status Display -->
+      <div id="status" class="status" style="display: none"></div>
+    </div>
+
+    <script>
+      function generateUrl() {
+        const clickid = document.getElementById("clickidInput").value.trim();
+        if (!clickid) {
+          showStatus("Please enter a clickid", "error");
+          return;
+        }
+
+        const baseUrl = "http://localhost:3000/apply-now";
+        const fullUrl = `${baseUrl}?clickid=${encodeURIComponent(clickid)}`;
+
+        document.getElementById("generatedUrl").textContent = fullUrl;
+        document.getElementById("generatedUrl").style.display = "block";
+        document.getElementById("copyBtn").style.display = "inline-block";
+        document.getElementById("testBtn").style.display = "inline-block";
+
+        showStatus(`URL generated with clickid: ${clickid}`, "success");
+      }
+
+      function generateRandomClickid() {
+        const randomId =
+          "TEST_" + Math.random().toString(36).substr(2, 9).toUpperCase();
+        document.getElementById("clickidInput").value = randomId;
+        generateUrl();
+      }
+
+      function copyUrl() {
+        const url = document.getElementById("generatedUrl").textContent;
+        navigator.clipboard
+          .writeText(url)
+          .then(() => {
+            showStatus("URL copied to clipboard!", "success");
+          })
+          .catch(() => {
+            showStatus("Failed to copy URL", "error");
+          });
+      }
+
+      function copyApiFormat() {
+        const apiFormat = document.getElementById("apiFormat").textContent;
+        navigator.clipboard
+          .writeText(apiFormat)
+          .then(() => {
+            showStatus("API format copied to clipboard!", "success");
+          })
+          .catch(() => {
+            showStatus("Failed to copy API format", "error");
+          });
+      }
+
+      function openTestUrl() {
+        const url = document.getElementById("generatedUrl").textContent;
+        window.open(url, "_blank");
+        showStatus("Test URL opened in new tab", "success");
+      }
+
+      function openUrl(url) {
+        window.open(url, "_blank");
+        showStatus(`Opening: ${url}`, "success");
+      }
+
+      function showStatus(message, type) {
+        const status = document.getElementById("status");
+        status.textContent = message;
+        status.className = `status ${type}`;
+        status.style.display = "block";
+
+        setTimeout(() => {
+          status.style.display = "none";
+        }, 3000);
+      }
+
+      // Auto-generate on page load
+      window.onload = function () {
+        generateUrl();
+      };
+    </script>
+  </body>
+</html>
